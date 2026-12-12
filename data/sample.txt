@@ -1,0 +1,9 @@
+Storybound AI is a small language model experiment built from random initialization.
+This first version learns character patterns from a text file.
+A language model predicts the next token using the tokens that came before it.
+Training adjusts neural network weights to reduce prediction error.
+A small prototype can test the training code, but it does not know facts like a finished assistant.
+A good dataset should be original, public domain, or licensed for the intended use.
+Storytelling can include imaginative worlds, kind characters, mysteries, and thoughtful questions.
+A careful researcher measures model quality and documents limitations.
+The Storybound project will grow gradually, one tested capability at a time.
