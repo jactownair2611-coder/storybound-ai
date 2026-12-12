@@ -1,24 +1,41 @@
 # STORYBOUND AI
 
-A browser-based character chat and story playground.
+A teen-friendly character chat and creative story playground.
 
-## Current preview
-- Responsive home page with Discover, Media Studio, and Memory sections.
-- The Media Studio accepts PNG, JPG, WEBP, and GIF references up to 15 MB.
-- Image previews are created locally in the browser. They are not sent to a server.
-- Prompt, art-style, and short-video length controls are included.
-- The memory page outlines conversation history and long-term character memory.
+## Current features
+- Responsive Discover, Media Studio, and Memory pages.
+- Local reference-image preview.
+- Prompt and visual-style controls.
+- Secure server-side image generation through OpenAI GPT Image.
+- Generated-image preview and download.
+- A private studio access-code gate; the provider API key stays server-side.
+- Video controls are a placeholder and do not generate video yet.
 
-## AI generation status
-Image and video generation are not active in this preview. The generate button explains when an AI connection is not configured. A secure server-side API proxy is required before generation can be enabled.
+## Image generation architecture
+The static site calls `/api/generate-image`. The server function calls the OpenAI Images API with the provider credential stored only as a server environment variable:
+- `OPENAI_API_KEY`: private provider API key.
+- `STORYBOUND_ACCESS_CODE`: a private access phrase, at least 12 characters, that is entered into the site. This is not the provider API key.
+- `APP_ORIGIN`: optional allowed site origin, such as `https://your-project.vercel.app`. The function also recognizes Vercel's deployment URL.
 
-Never put provider API keys in this public repository or in browser JavaScript. Store credentials as encrypted secrets in a private backend host, and have the browser call only that backend. A GitHub repository is source code storage; it is not a secure API server.
+The function supports text-to-image and image-to-image editing. It sends one low-quality 1024px square image per request to help keep test generations smaller. The API code never stores uploaded or generated images.
+
+## Important: deployment and account setup
+GitHub Pages only serves static files, so it cannot run this private API function. Deploy this same repository on Vercel to use image generation:
+
+1. Have a trusted adult handle the API account, provider key, billing settings, and usage limits. API image generation is billed separately from a ChatGPT subscription. Never paste the provider key into this repository, the website, or a chat.
+2. Have that adult sign in to Vercel and import `jactownair2611-coder/storybound-ai` from GitHub.
+3. Deploy the project with the default settings. Vercel supports Node.js functions in the `api` directory.
+4. In the Vercel project, open **Settings → Environment Variables** and add `OPENAI_API_KEY` and `STORYBOUND_ACCESS_CODE`. The access code should be a long, private phrase and must not be the same as the API key. Optionally set `APP_ORIGIN` to the exact deployed site origin.
+5. Redeploy after adding environment variables.
+6. Open the Vercel site URL, choose Media Studio, enter the private studio access code, select an image (optional), write a prompt, check the image-sharing consent box, and press Generate.
+
+If the provider requires organization verification, the account owner must complete it before image requests can work.
+
+## Image privacy
+Your selected image is previewed locally until you press Generate. At that point, the image and prompt are sent to the configured image provider for processing. Use only images you have permission to upload; avoid private or identifying images. Generated output is returned to the browser and is not saved by this app.
+
+## Video
+The video interface is present as a placeholder only. No video provider is connected in this version.
 
 ## GitHub Pages
-The workflow in .github/workflows/pages.yml deploys the site on pushes to main. In repository Settings > Pages, select GitHub Actions as the deployment source if prompted.
-
-Expected site address:
-https://jactownair2611-coder.github.io/storybound-ai/
-
-## Privacy
-This preview does not upload selected images. Removing or refreshing the page clears the selected image preview. Do not use sensitive images in a future generation service unless its privacy and retention behavior has been reviewed.
+The Pages workflow can continue to publish the static preview, but image generation requires the Vercel deployment because the backend route does not run on GitHub Pages.
