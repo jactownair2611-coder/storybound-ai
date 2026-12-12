@@ -115,6 +115,11 @@ $('generateButton').addEventListener('click', async () => {
     $('accessCode').focus();
     return;
   }
+  if (!$('sendConsent').checked) {
+    showNotice('Please confirm that you understand the prompt and selected image will be sent to the configured AI provider when you generate.');
+    $('sendConsent').focus();
+    return;
+  }
   if (selectedFile && selectedFile.size > 2600000) {
     showNotice('This image is fine for local preview, but it is too large for the first generation endpoint. Please choose a JPG, PNG, or WEBP under 2.5 MB.');
     return;
