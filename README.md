@@ -10,6 +10,42 @@ A teen-friendly character chat and creative story playground.
 - Generated-image preview and download.
 - Video controls are a placeholder and do not generate video yet.
 
+## Experimental model project: Storybound AI v0.1
+
+This repository also contains the first from-scratch model experiment. Version 0.1 is a small, text-only decoder Transformer with random initialization and a character-level tokenizer. It is an educational prototype, not a capable assistant and not yet multimodal.
+
+### Train locally
+
+1. Install Python 3.10 or newer.
+2. From the repository root, install dependencies:
+
+   ```bash
+   python -m pip install -r requirements.txt
+   ```
+
+3. Run a short smoke-test training session:
+
+   ```bash
+   python training/train_text.py --steps 200
+   ```
+
+4. The script saves a model checkpoint and tokenizer under `checkpoints/`. These files are ignored by Git and remain on your computer.
+
+The included `data/sample.txt` is a tiny original smoke-test corpus. It only verifies that the training loop runs; it is far too small to teach useful language ability. To train meaningfully, prepare a larger UTF-8 text file made from original, public-domain, or properly licensed material, then run:
+
+```bash
+python training/train_text.py --data data/my_training_text.txt --steps 1000
+```
+
+Training time depends on your computer. The script uses CUDA, Apple Metal (MPS), or CPU when available. Start with the short smoke test before increasing steps. Do not expect useful conversational answers from this tiny prototype.
+
+### Training data rules
+- Use material you wrote, public-domain material, or datasets whose licenses permit the intended training and redistribution.
+- Record each dataset's source and license.
+- Never include private conversations, personal information, passwords, API keys, or other secrets.
+
+See [MODEL_CARD.md](MODEL_CARD.md) for limitations and [data/README.md](data/README.md) for data guidance. Image, audio, and video modeling are future stages; they are not implemented in v0.1.
+
 ## Image generation provider
 The Media Studio calls `/api/generate-image`. The server function calls Pollinations' OpenAI-compatible image generation and editing endpoints. The default model is `microsoft/mai-image-2.7-flash`, which supports text and image inputs according to Pollinations' live model catalog.
 
