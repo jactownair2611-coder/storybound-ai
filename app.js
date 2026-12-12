@@ -104,15 +104,9 @@ function readFileAsBase64(file) {
 
 $('generateButton').addEventListener('click', async () => {
   const prompt = $('promptInput').value.trim();
-  const accessCode = $('accessCode').value.trim();
   if (!prompt) {
     showNotice('Write a description of the image you want to create.');
     $('promptInput').focus();
-    return;
-  }
-  if (!accessCode) {
-    showNotice('Enter the private studio access code configured by your trusted adult. Do not enter an API key.');
-    $('accessCode').focus();
     return;
   }
   if (!$('sendConsent').checked) {
@@ -149,8 +143,7 @@ $('generateButton').addEventListener('click', async () => {
     const response = await fetch('/api/generate-image', {
       method: 'POST',
       headers: {
-        'Content-Type': 'application/json',
-        'X-Storybound-Access-Code': accessCode
+        'Content-Type': 'application/json'
       },
       body: JSON.stringify(payload)
     });
