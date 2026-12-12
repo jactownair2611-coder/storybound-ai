@@ -4,3 +4,13 @@
 !.env.example
 .vercel/
 node_modules/
+
+# Local model training artifacts
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+checkpoints/
+*.pt
+*-tokenizer.json
+.DS_Store
