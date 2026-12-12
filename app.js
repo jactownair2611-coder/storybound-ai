@@ -104,13 +104,19 @@ function readFileAsBase64(file) {
 
 $('generateButton').addEventListener('click', async () => {
   const prompt = $('promptInput').value.trim();
+  const accessCode = $('accessCode').value.trim();
   if (!prompt) {
     showNotice('Write a description of the image you want to create.');
     $('promptInput').focus();
     return;
   }
+  if (!accessCode) {
+    showNotice('Enter the private studio access code configured by your trusted adult. Do not enter a provider API key.');
+    $('accessCode').focus();
+    return;
+  }
   if (!$('sendConsent').checked) {
-    showNotice('Please confirm that you understand the prompt and selected image will be sent to the configured AI provider when you generate.');
+    showNotice('Please confirm that your prompt and selected image (if any) will be sent to Pollinations for processing.');
     $('sendConsent').focus();
     return;
   }
@@ -143,7 +149,8 @@ $('generateButton').addEventListener('click', async () => {
     const response = await fetch('/api/generate-image', {
       method: 'POST',
       headers: {
-        'Content-Type': 'application/json'
+        'Content-Type': 'application/json',
+        'X-Storybound-Access-Code': accessCode
       },
       body: JSON.stringify(payload)
     });
@@ -154,8 +161,8 @@ $('generateButton').addEventListener('click', async () => {
         const errorBody = await response.json();
         if (errorBody && typeof errorBody.error === 'string') detail = errorBody.error;
       } catch (_) { /* Use the generic message for non-JSON responses. */ }
-      if (response.status === 404) detail = 'The secure image API is not deployed at this address yet. Open the Vercel deployment after the setup steps are complete.';
-      if (response.status === 401) detail = 'That studio access code was not accepted. Check the private access code with the adult who configured the site.';
+      if (response.status === 404) detail = 'The server image API is not available at this address. Open the Vercel deployment after setup.';
+      if (response.status === 401) detail = 'That studio access code was not accepted. Check the private code with the adult who configured the site.';
       throw new Error(detail);
     }
 
