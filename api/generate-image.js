@@ -3,7 +3,6 @@ const crypto = require("node:crypto");
 const MAX_IMAGE_BYTES = 2_600_000;
 const ALLOWED_IMAGE_TYPES = new Set(["image/jpeg", "image/png", "image/webp"]);
 const DEFAULT_MODEL = "microsoft/mai-image-2.7-flash";
-const SAFE_CHECKS = "privacy,secrets,sexual,violence,shield";
 const recentRequests = new Map();
 
 function sendJson(res, status, payload) {
@@ -119,7 +118,6 @@ module.exports = async function handler(req, res) {
     form.append("model", model);
     form.append("prompt", prompt);
     form.append("response_format", "b64_json");
-    form.append("safe", SAFE_CHECKS);
     form.append("image", new Blob([bytes], { type: image.mimeType }), safeName || "storybound-reference");
     endpoint = "https://gen.pollinations.ai/v1/images/edits";
     requestBody = form;
@@ -130,7 +128,6 @@ module.exports = async function handler(req, res) {
       prompt,
       n: 1,
       response_format: "b64_json",
-      safe: SAFE_CHECKS
     });
   }
 
