@@ -6,19 +6,38 @@ A teen-friendly character chat and creative story playground.
 - Responsive Discover, Media Studio, and Memory pages.
 - Local reference-image preview.
 - Prompt and visual-style controls.
-- Generated-image preview and download UI, ready for a future provider connection.
+- Server-side Pollinations image generation and reference-image editing.
+- Generated-image preview and download.
 - Video controls are a placeholder and do not generate video yet.
 
-## Media Studio status
-Image generation is intentionally disconnected while a new provider is being selected. The `/api/generate-image` route currently returns an unavailable response and does not contact an AI provider. The browser can still select and preview reference images locally.
+## Image generation provider
+The Media Studio calls `/api/generate-image`. The server function calls Pollinations' OpenAI-compatible image generation and editing endpoints. The default model is `microsoft/mai-image-2.7-flash`, which supports text and image inputs according to Pollinations' live model catalog.
 
-No provider API key or studio access code is currently required or used by this version. Do not add provider credentials until a provider has been chosen and its integration has been reviewed.
+Server environment variables:
+- `POLLINATIONS_API_KEY`: secret provider key. Keep it server-side only.
+- `STORYBOUND_ACCESS_CODE`: private access phrase, at least 12 characters. This is not the provider key.
+- `APP_ORIGIN`: exact deployed site origin, such as `https://your-project.vercel.app`.
+- `POLLINATIONS_IMAGE_MODEL`: optional model override; defaults to `microsoft/mai-image-2.7-flash`.
 
-## Deployment
-GitHub Pages can publish the static preview. The `/api` route requires a serverless host such as Vercel; the current route is only a placeholder and will not generate images until a provider is connected.
+The API requests enable Pollinations' text safety checks for privacy, secrets, sexual content, violence, and shield filtering. These checks inspect request text, not generated image output. Do not treat them as a guarantee that every output is suitable. The endpoint also applies a small in-memory request limit, but this is not a substitute for full user authentication and durable rate limiting.
+
+## Deployment and account setup
+GitHub Pages only serves static files. Deploy the repository on a serverless host such as Vercel to run the private API function.
+
+A trusted adult should handle the Pollinations account, provider key, usage budget, and deployment environment variables. Provider usage may consume credits; check the provider's current pricing and limits before enabling it. Never paste the provider key into GitHub source code, the website, or a chat.
+
+For a private test:
+1. Import `jactownair2611-coder/storybound-ai` into Vercel.
+2. Add `POLLINATIONS_API_KEY` and `STORYBOUND_ACCESS_CODE` in Vercel → Settings → Environment Variables.
+3. Set `APP_ORIGIN` to the exact Vercel site origin.
+4. Redeploy after saving the variables.
+5. Open the Vercel deployment, go to Media Studio, enter the private studio access code, write a prompt, and check the consent box before generating.
+6. To edit an image, select a JPG, PNG, or WEBP reference image under 2.5 MB before generating.
+
+The access-code field is only a basic gate for a private test, not full account authentication. Do not publicly share the deployment until proper sign-in, durable per-user rate limits, and output review are implemented.
 
 ## Image privacy
-Selecting an image only creates a local browser preview. With image generation disconnected, pressing Generate does not upload the image to an AI provider. When a provider is connected in a future version, the app should clearly explain what data is sent before the user confirms.
+Selecting an image creates a local browser preview. When Generate is pressed after consent, the prompt and selected image are sent to Pollinations for processing. The app does not save uploaded or generated images.
 
 ## Video
 The video interface is present as a placeholder only. No video provider is connected in this version.
