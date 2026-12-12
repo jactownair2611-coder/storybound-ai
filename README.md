@@ -25,7 +25,7 @@ GitHub Pages only serves static files, so it cannot run this private API functio
 1. Have a trusted adult handle the API account, provider key, billing settings, and usage limits. API image generation is billed separately from a ChatGPT subscription. Never paste the provider key into this repository, the website, or a chat.
 2. Have that adult sign in to Vercel and import `jactownair2611-coder/storybound-ai` from GitHub.
 3. Deploy the project with the default settings. Vercel supports Node.js functions in the `api` directory.
-4. In the Vercel project, open **Settings → Environment Variables** and add `OPENAI_API_KEY` and `STORYBOUND_ACCESS_CODE`. The access code should be a long, private phrase and must not be the same as the API key. Optionally set `APP_ORIGIN` to the exact deployed site origin.
+4. In the Vercel project, open **Settings → Environment Variables** and add `OPENAI_API_KEY` and `STORYBOUND_ACCESS_CODE`. The access code should be a long, private phrase and must not be the same as the API key. It is only a basic gate for a private test and is visible to an authorized browser user while making requests; do not treat it as full account authentication. Do not publicly share the deployment until proper sign-in and per-user usage limits are added. Optionally set `APP_ORIGIN` to the exact deployed site origin.
 5. Redeploy after adding environment variables.
 6. Open the Vercel site URL, choose Media Studio, enter the private studio access code, select an image (optional), write a prompt, check the image-sharing consent box, and press Generate.
 
